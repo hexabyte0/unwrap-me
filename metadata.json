@@ -1,0 +1,8 @@
+{
+  "name": "Remix UnWrap Me",
+  "description": "Crea e invia regali di auguri di Buon Natale interattivi: scarta il pacco, accendi le luci o agita la sfera di neve per scoprire il messaggio personalizzato tra i fiocchi di neve.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
