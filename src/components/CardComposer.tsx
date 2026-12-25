@@ -21,6 +21,7 @@ import {
   SNOW_META,
   SnowMode,
 } from '../types/greeting';
+import { trackEvent } from '../utils/analytics';
 import { buildShareableUrl } from '../utils/urlCodec';
 
 interface CardComposerProps {
@@ -77,6 +78,11 @@ export function CardComposer({ card, onChange, onPreview }: CardComposerProps) {
   };
 
   const handleCopyLink = async () => {
+    trackEvent('link_creato', {
+      method: 'copy',
+      occasion: card.occasion,
+      rituals_count: card.rituals.length,
+    });
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
@@ -447,6 +453,13 @@ export function CardComposer({ card, onChange, onPreview }: CardComposerProps) {
                 value={shareUrl}
                 aria-label="Link personale del biglietto di auguri"
                 onFocus={(e) => e.currentTarget.select()}
+                onCopy={() =>
+                  trackEvent('link_creato', {
+                    method: 'manual_copy',
+                    occasion: card.occasion,
+                    rituals_count: card.rituals.length,
+                  })
+                }
                 className="w-full truncate bg-transparent text-xs text-[#DFD5C4] focus:outline-none"
               />
             </div>
@@ -479,6 +492,13 @@ export function CardComposer({ card, onChange, onPreview }: CardComposerProps) {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent('link_creato', {
+                    method: 'whatsapp',
+                    occasion: card.occasion,
+                    rituals_count: card.rituals.length,
+                  })
+                }
                 className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#E2C896]/28 px-4 py-2.5 text-sm font-medium text-[#F5EFE4] transition-colors hover:border-[#E2C896]/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E2B765] whitespace-nowrap shrink-0 ${
                   isNewYear ? 'bg-[#192342] hover:bg-[#223057]' : 'bg-[#18332A] hover:bg-[#204036]'
                 }`}

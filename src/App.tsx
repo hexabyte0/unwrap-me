@@ -22,6 +22,7 @@ import {
   RevealRitual,
   RITUAL_META,
 } from './types/greeting';
+import { initAnalytics, trackPageView } from './utils/analytics';
 import { soundEngine } from './utils/soundEngine';
 import { extractCardFromLocation } from './utils/urlCodec';
 
@@ -202,6 +203,24 @@ export default function App() {
     // Run only once on initial mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Initialize Firebase Analytics safely (automatic initial page_view via GA4)
+  const hasTrackedInitialViewRef = useRef(false);
+  useEffect(() => {
+    void initAnalytics();
+  }, []);
+
+  // Track SPA view transitions as page_view events without duplicating the initial load
+  useEffect(() => {
+    if (!hasTrackedInitialViewRef.current) {
+      hasTrackedInitialViewRef.current = true;
+      return;
+    }
+    const basePath = typeof window !== 'undefined' ? window.location.pathname : '/';
+    const viewSuffix = view === 'stage' ? '' : `${view}`;
+    const pagePath = basePath.endsWith('/') ? `${basePath}${viewSuffix}` : `${basePath}/${viewSuffix}`;
+    trackPageView(`UnWrap Me — ${view}`, pagePath);
+  }, [view]);
 
   // Sync browser & mobile hardware Back / Forward navigation (popstate)
   useEffect(() => {

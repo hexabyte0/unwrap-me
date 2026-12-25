@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CardPalette, PALETTE_META } from '../types/greeting';
+import { trackEvent } from '../utils/analytics';
 import { soundEngine } from '../utils/soundEngine';
 
 interface GiftRitualProps {
@@ -31,6 +32,7 @@ export function GiftRitual({
     } else if (stage === 1) {
       soundEngine.playRevealFanfare();
       setStage(2);
+      trackEvent('regalo_aperto');
       onStepFeedback();
       window.setTimeout(() => {
         onComplete();

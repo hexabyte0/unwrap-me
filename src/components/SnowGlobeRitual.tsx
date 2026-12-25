@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { GENERATED_ASSETS } from '../types/greeting';
+import { trackEvent } from '../utils/analytics';
 import { soundEngine } from '../utils/soundEngine';
 
 interface SnowGlobeRitualProps {
@@ -39,6 +40,7 @@ export function SnowGlobeRitual({
       window.setTimeout(() => setIsShaking(false), 580);
     } else {
       soundEngine.playRevealFanfare();
+      trackEvent('palla_neve_scossa');
       window.setTimeout(() => {
         setIsShaking(false);
         onComplete();

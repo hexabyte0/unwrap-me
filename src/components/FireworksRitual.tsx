@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Sparkles } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 import { soundEngine } from '../utils/soundEngine';
 
 interface FireworksRitualProps {
@@ -209,6 +210,7 @@ export function FireworksRitual({
 
     if (nextCount >= TOTAL_FIREWORKS && !completedRef.current) {
       completedRef.current = true;
+      trackEvent('fuochi_artificio');
       // Grand celebratory extra bursts right before revealing the card
       const t1 = window.setTimeout(() => {
         soundEngine.playRevealFanfare();

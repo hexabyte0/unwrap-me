@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../utils/analytics';
 import { soundEngine } from '../utils/soundEngine';
 
 interface LightsRitualProps {
@@ -41,6 +42,7 @@ export function LightsRitual({
     onLightsLitChange(litIds.length, TREE_BULBS.length);
     if (litIds.length === TREE_BULBS.length && !completedRef.current) {
       completedRef.current = true;
+      trackEvent('luci_accese');
       const t = window.setTimeout(() => {
         soundEngine.playRevealFanfare();
         onStepFeedback();

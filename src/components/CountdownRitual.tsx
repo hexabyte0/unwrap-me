@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../utils/analytics';
 import { soundEngine } from '../utils/soundEngine';
 
 interface CountdownRitualProps {
@@ -26,6 +27,7 @@ export function CountdownRitual({
   const handleStartCountdown = () => {
     if (isRunning) return;
     setIsRunning(true);
+    trackEvent('conto_rovescia_avviato');
 
     // Tick 3 -> 2 -> 1 -> 0 (Midnight)
     soundEngine.playClockChime(false);

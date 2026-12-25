@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { trackEvent } from '../utils/analytics';
 import { soundEngine } from '../utils/soundEngine';
 
 interface ChampagneRitualProps {
@@ -34,6 +35,7 @@ export function ChampagneRitual({
     } else if (stage === 1) {
       soundEngine.playCorkPop();
       setStage(2);
+      trackEvent('spumante_stappato');
       onStepFeedback();
       window.setTimeout(() => {
         soundEngine.playRevealFanfare();
