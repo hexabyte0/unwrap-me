@@ -527,9 +527,10 @@ export default function App() {
             className="inline-flex cursor-pointer items-center gap-2.5 font-serif text-2xl font-semibold tracking-tight text-[#FBF7EF] transition-colors hover:text-[#E8C57B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E2B765] whitespace-nowrap shrink-0"
           >
             <img
-              src={`${import.meta.env.BASE_URL}assets/aistudio/1798157334343_627ebf64.jpg`}
+              src={GENERATED_ASSETS.brandLogo}
               alt="UnWrap Me"
-              referrerPolicy="no-referrer"
+              width={36}
+              height={36}
               className="h-9 w-9 shrink-0 rounded-lg border border-[#E2C896]/30 object-cover shadow-sm"
             />
             <span className="hidden sm:inline">UnWrap Me</span>
@@ -920,10 +921,11 @@ export default function App() {
         <div className="mx-auto flex max-w-[1160px] flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-[#A39C8F] sm:flex-row sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-center gap-2">
             <img
-              src={`${import.meta.env.BASE_URL}assets/aistudio/1798157334343_627ebf64.jpg`}
+              src={GENERATED_ASSETS.brandLogo}
               alt=""
               aria-hidden="true"
-              referrerPolicy="no-referrer"
+              width={20}
+              height={20}
               className="h-5 w-5 shrink-0 rounded object-cover"
             />
             <span className="font-serif text-sm font-semibold text-[#DFD5C4]">UnWrap Me</span>

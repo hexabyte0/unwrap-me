@@ -1,7 +1,8 @@
-import winterBackdropImg from '../assets/images/christmas_winter_backdrop_1798152200073.jpg';
-import snowGlobeCottageImg from '../assets/images/snow_globe_cottage_1798152200148.jpg';
-import botanicalHollyImg from '../assets/images/botanical_holly_engraving_1798152201973.jpg';
-import newYearBackdropImg from '../assets/images/newyear_midnight_backdrop_1798219460781.jpg';
+import winterBackdropImg from '../assets/images/christmas_winter_backdrop.webp';
+import snowGlobeCottageImg from '../assets/images/snow_globe_cottage.webp';
+import botanicalHollyImg from '../assets/images/botanical_holly_engraving.webp';
+import newYearBackdropImg from '../assets/images/newyear_midnight_backdrop.webp';
+import brandLogoImg from '../assets/images/brand_logo.webp';
 
 export type Occasion = 'christmas' | 'newyear';
 
@@ -46,6 +47,7 @@ export const GENERATED_ASSETS = {
   snowGlobeCottage: snowGlobeCottageImg,
   botanicalHolly: botanicalHollyImg,
   newYearBackdrop: newYearBackdropImg,
+  brandLogo: brandLogoImg,
 } as const;
 
 export const DEFAULT_CARD: GreetingCardData = {
