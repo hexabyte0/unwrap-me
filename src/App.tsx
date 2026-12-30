@@ -114,7 +114,8 @@ export default function App() {
   const [ritualStepIndex, setRitualStepIndex] = useState<number>(0);
   const [ritualInstanceKey, setRitualInstanceKey] = useState<number>(0);
 
-  const initialFirstRitual = initialState.card.rituals[0] ?? 'gift';
+  const initialFirstRitual =
+    initialState.card.rituals[0] ?? (initialState.card.occasion === 'newyear' ? 'fireworks' : 'gift');
   const [litBulbs, setLitBulbs] = useState<boolean[]>(
     initialFirstRitual === 'lights' ? ALL_OFF_BULBS : INITIAL_BULBS,
   );

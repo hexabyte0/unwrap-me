@@ -112,7 +112,7 @@ export function decodeCardData(encoded: string): GreetingCardData | null {
 
 export function extractCardFromLocation(): { card: GreetingCardData; isSharedLink: boolean } {
   if (typeof window === 'undefined') {
-    return { card: DEFAULT_CARD, isSharedLink: false };
+    return { card: DEFAULT_NEWYEAR_CARD, isSharedLink: false };
   }
 
   const hash = window.location.hash;
@@ -136,7 +136,7 @@ export function extractCardFromLocation(): { card: GreetingCardData; isSharedLin
     }
   }
 
-  return { card: DEFAULT_CARD, isSharedLink: false };
+  return { card: DEFAULT_NEWYEAR_CARD, isSharedLink: false };
 }
 
 export function buildShareableUrl(card: GreetingCardData): string {
